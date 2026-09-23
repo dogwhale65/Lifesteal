@@ -11,6 +11,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -64,7 +65,7 @@ public class InventoryEnforcer {
                     && ServerConfig.getInstance().disableElytras) {
 
                 player.setItemSlot(slot, ItemStack.EMPTY);
-                if (!player.getInventory().add(stack)) player.drop(stack, false);
+                if (!player.getInventory().add(stack)) player.drop(stack, false, Prediction.SERVER_ONLY);
             } else if (enforcePolicies(stack, ench)) {
                 player.setItemSlot(slot, stack);
             }

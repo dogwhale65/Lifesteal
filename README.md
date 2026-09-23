@@ -1,6 +1,6 @@
 # Lifesteal
 
-A Fabric server mod inspired by the LifeSteal SMP gamemode, for Minecraft 26.2.
+A Fabric server mod inspired by the LifeSteal SMP gamemode, for Minecraft 26.3.
 
 Kill players to steal their hearts. Run out of hearts and you're eliminated, either
 banned or sent to spectator. Get revived by an admin, or a player holding a Beacon of

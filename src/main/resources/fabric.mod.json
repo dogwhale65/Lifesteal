@@ -3,7 +3,7 @@
     "id": "lifesteal",
     "version": "${version}",
     "name": "Lifesteal",
-    "description": "A mod inspired by the LifeSteal SMP for Minecraft 26.2 by Nightfall Mods.",
+    "description": "A mod inspired by the LifeSteal SMP for Minecraft 26.3 by Nightfall Mods.",
     "authors": [
         "dogwhale65",
         "FaintDangernite"
@@ -26,8 +26,8 @@
         "lifesteal.mixins.json"
     ],
     "depends": {
-        "fabricloader": ">=0.19.3",
-        "minecraft": "~26.2",
+        "fabricloader": ">=0.19.5",
+        "minecraft": "~26.3",
         "java": ">=25",
         "fabric-api": "*"
     }

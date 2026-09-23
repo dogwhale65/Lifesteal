@@ -18,6 +18,7 @@ import net.minecraft.server.players.UserBanList;
 import net.minecraft.server.players.UserBanListEntry;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
@@ -186,7 +187,7 @@ public class DeathEventHandler {
         ServerConfig cfg = ServerConfig.getInstance();
         if (attr.getBaseValue() >= cfg.getMaxHealth()) {
             ItemStack heart = new ItemStack(Items.HEART, 1);
-            if (!attacker.addItem(heart)) attacker.drop(heart, false);
+            if (!attacker.addItem(heart)) attacker.drop(heart, false, Prediction.SERVER_ONLY);
             Lifesteal.LOGGER.info("[Death] {} at max hearts — dropped Heart item.", attacker.getName().getString());
         } else {
             attr.setBaseValue(attr.getBaseValue() + Constants.HEART_VALUE);

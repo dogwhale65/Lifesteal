@@ -30,6 +30,7 @@
 		"WindChargeMixin",
 		"TNTCartDisableMixin",
 		"RecipeManagerMixin",
+		"RecipeMapInvoker",
 		"accessor.MobEffectInstanceAccessor"
 	],
 	"injectors": {

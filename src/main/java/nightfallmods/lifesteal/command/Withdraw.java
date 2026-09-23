@@ -9,6 +9,7 @@ import nightfallmods.lifesteal.manager.CraftedHeartTracker;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Prediction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -94,7 +95,7 @@ public class Withdraw {
         if (count <= 0) return;
         ItemStack stack = new ItemStack(item, count);
         if (!player.getInventory().add(stack))
-            player.drop(stack, false);
+            player.drop(stack, false, Prediction.SERVER_ONLY);
     }
 
     private static boolean canFit(ServerPlayer player, int hearts, int craftedHearts) {
