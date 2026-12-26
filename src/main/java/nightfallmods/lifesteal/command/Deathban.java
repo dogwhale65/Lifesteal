@@ -1,10 +1,11 @@
 package nightfallmods.lifesteal.command;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import nightfallmods.lifesteal.manager.DeathEventHandler;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -22,8 +23,8 @@ public class Deathban {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(
                         Commands.literal("deathban")
-                                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
-                                .then(Commands.argument("target", StringArgumentType.word())
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+                                .then(Commands.argument("target", StringArgument.word())
                                         .executes(Deathban::execute))
                 )
         );
@@ -32,7 +33,7 @@ public class Deathban {
     private static int execute(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack source = ctx.getSource();
         MinecraftServer server = source.getServer();
-        String input = StringArgumentType.getString(ctx, "target");
+        String input = StringArgument.getString(ctx, "target");
 
         NameAndId profile = resolve(server, input);
         if (profile == null) {

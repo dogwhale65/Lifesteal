@@ -56,12 +56,7 @@ public class ConfirmationScreenHandler extends AbstractContainerMenu {
             for (int col = 0; col < 9; col++)
                 addSlot(new ReadOnlySlot(inventory, col + row * 9, 8 + col * 18, 18 + row * 18));
 
-        for (int row = 0; row < 3; row++)
-            for (int col = 0; col < 9; col++)
-                addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-
-        for (int col = 0; col < 9; col++)
-            addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
+        addStandardInventorySlots(playerInventory, 8, 84);
     }
 
     @Override

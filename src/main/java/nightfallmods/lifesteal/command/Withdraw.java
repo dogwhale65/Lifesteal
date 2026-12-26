@@ -1,6 +1,6 @@
 package nightfallmods.lifesteal.command;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import nightfallmods.lifesteal.Constants;
 import nightfallmods.lifesteal.config.ServerConfig;
@@ -24,7 +24,7 @@ public class Withdraw {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(
                         Commands.literal("withdraw")
-                                .then(Commands.argument("amount", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("amount", IntegerArgument.integer(1))
                                         .executes(Withdraw::execute))
                 )
         );
@@ -45,7 +45,7 @@ public class Withdraw {
 
         ServerConfig cfg = ServerConfig.getInstance();
 
-        int requested = IntegerArgumentType.getInteger(ctx, "amount");
+        int requested = IntegerArgument.getInteger(ctx, "amount");
         int currentHearts = (int) Math.floor(attr.getBaseValue() / Constants.HEART_VALUE);
         int maxWithdrawable = currentHearts - Math.max(1, cfg.heartFloor());
 

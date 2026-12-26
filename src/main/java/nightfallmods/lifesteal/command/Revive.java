@@ -4,6 +4,7 @@ import com.mojang.brigadier.context.CommandContext;
 import nightfallmods.lifesteal.screen.BeaconAnchor;
 import nightfallmods.lifesteal.screen.ReviveScreenHandler;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -18,7 +19,7 @@ public class Revive {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(
                         Commands.literal("revive")
-                                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                                 .executes(Revive::execute)
                 )
         );
